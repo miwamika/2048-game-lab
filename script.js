@@ -3,6 +3,8 @@ let score = 0;
 let bestScore = 0;
 let history = [];
 let isGameOver = false;
+let tileId = 0;
+let tiles = {};
 
 const SIZE = 4;
 
@@ -35,6 +37,8 @@ function loadGame() {
         score = data.score;
         history = data.history || [];
         isGameOver = data.isGameOver || false;
+        tiles = data.tiles || {};
+        tileId = data.tileId || 0;
     } else {
         newGame();
     }
@@ -50,8 +54,14 @@ function newGame() {
     score = 0;
     history = [];
     isGameOver = false;
-    addRandomTile();
-    addRandomTile();
+    tiles = {};
+    tileId = 0;
+    
+    // Случайное количество начальных тайлов (1-3)
+    const initialTiles = Math.floor(Math.random() * 3) + 1;
+    for (let i = 0; i < initialTiles; i++) {
+        addRandomTile();
+    }
     saveGame();
     document.getElementById('gameOver').classList.add('hidden');
 }
@@ -65,7 +75,11 @@ function addRandomTile() {
     }
     if (empty.length > 0) {
         const { r, c } = empty[Math.floor(Math.random() * empty.length)];
-        board[r][c] = Math.random() < 0.9 ? 2 : 4;
+        const value = Math.random() < 0.9 ? 2 : 4;
+        board[r][c] = value;
+        
+        const id = ++tileId;
+        tiles[id] = { r, c, value, isNew: true };
     }
 }
 
@@ -74,7 +88,9 @@ function saveGame() {
         board,
         score,
         history,
-        isGameOver
+        isGameOver,
+        tiles,
+        tileId
     }));
 }
 
@@ -83,79 +99,160 @@ function move(direction) {
     
     const oldBoard = JSON.parse(JSON.stringify(board));
     const oldScore = score;
+    const oldTiles = JSON.parse(JSON.stringify(tiles));
+    
     let moved = false;
+    const newTiles = {};
+    const mergedTiles = [];
     
     if (direction === 'left') {
         for (let r = 0; r < SIZE; r++) {
-            let row = board[r].filter(v => v !== 0);
-            for (let i = 0; i < row.length - 1; i++) {
-                if (row[i] === row[i + 1]) {
-                    row[i] *= 2;
-                    score += row[i];
-                    row.splice(i + 1, 1);
+            let row = [];
+            for (let c = 0; c < SIZE; c++) {
+                if (board[r][c] !== 0) {
+                    row.push({ value: board[r][c], fromC: c });
                 }
             }
-            while (row.length < SIZE) row.push(0);
-            if (JSON.stringify(board[r]) !== JSON.stringify(row)) moved = true;
-            board[r] = row;
+            
+            let merged = [];
+            for (let i = 0; i < row.length; i++) {
+                if (i < row.length - 1 && row[i].value === row[i + 1].value) {
+                    merged.push({ value: row[i].value * 2, merged: true });
+                    score += row[i].value * 2;
+                    i++;
+                } else {
+                    merged.push({ value: row[i].value, merged: false });
+                }
+            }
+            
+            while (merged.length < SIZE) merged.push({ value: 0, merged: false });
+            
+            for (let c = 0; c < SIZE; c++) {
+                if (board[r][c] !== merged[c].value) moved = true;
+                board[r][c] = merged[c].value;
+                
+                if (merged[c].value !== 0) {
+                    const id = ++tileId;
+                    newTiles[id] = { r, c, value: merged[c].value };
+                    if (merged[c].merged) mergedTiles.push(id);
+                }
+            }
         }
     } else if (direction === 'right') {
         for (let r = 0; r < SIZE; r++) {
-            let row = board[r].filter(v => v !== 0);
-            for (let i = row.length - 1; i > 0; i--) {
-                if (row[i] === row[i - 1]) {
-                    row[i] *= 2;
-                    score += row[i];
-                    row.splice(i - 1, 1);
-                    i--;
+            let row = [];
+            for (let c = SIZE - 1; c >= 0; c--) {
+                if (board[r][c] !== 0) {
+                    row.push({ value: board[r][c], fromC: c });
                 }
             }
-            while (row.length < SIZE) row.unshift(0);
-            if (JSON.stringify(board[r]) !== JSON.stringify(row)) moved = true;
-            board[r] = row;
+            
+            let merged = [];
+            for (let i = 0; i < row.length; i++) {
+                if (i < row.length - 1 && row[i].value === row[i + 1].value) {
+                    merged.push({ value: row[i].value * 2, merged: true });
+                    score += row[i].value * 2;
+                    i++;
+                } else {
+                    merged.push({ value: row[i].value, merged: false });
+                }
+            }
+            
+            while (merged.length < SIZE) merged.push({ value: 0, merged: false });
+            merged.reverse();
+            
+            for (let c = 0; c < SIZE; c++) {
+                if (board[r][c] !== merged[c].value) moved = true;
+                board[r][c] = merged[c].value;
+                
+                if (merged[c].value !== 0) {
+                    const id = ++tileId;
+                    newTiles[id] = { r, c, value: merged[c].value };
+                    if (merged[c].merged) mergedTiles.push(id);
+                }
+            }
         }
     } else if (direction === 'up') {
         for (let c = 0; c < SIZE; c++) {
             let col = [];
-            for (let r = 0; r < SIZE; r++) if (board[r][c] !== 0) col.push(board[r][c]);
-            for (let i = 0; i < col.length - 1; i++) {
-                if (col[i] === col[i + 1]) {
-                    col[i] *= 2;
-                    score += col[i];
-                    col.splice(i + 1, 1);
+            for (let r = 0; r < SIZE; r++) {
+                if (board[r][c] !== 0) {
+                    col.push({ value: board[r][c], fromR: r });
                 }
             }
-            while (col.length < SIZE) col.push(0);
+            
+            let merged = [];
+            for (let i = 0; i < col.length; i++) {
+                if (i < col.length - 1 && col[i].value === col[i + 1].value) {
+                    merged.push({ value: col[i].value * 2, merged: true });
+                    score += col[i].value * 2;
+                    i++;
+                } else {
+                    merged.push({ value: col[i].value, merged: false });
+                }
+            }
+            
+            while (merged.length < SIZE) merged.push({ value: 0, merged: false });
+            
             for (let r = 0; r < SIZE; r++) {
-                if (board[r][c] !== col[r]) moved = true;
-                board[r][c] = col[r];
+                if (board[r][c] !== merged[r].value) moved = true;
+                board[r][c] = merged[r].value;
+                
+                if (merged[r].value !== 0) {
+                    const id = ++tileId;
+                    newTiles[id] = { r, c, value: merged[r].value };
+                    if (merged[r].merged) mergedTiles.push(id);
+                }
             }
         }
     } else if (direction === 'down') {
         for (let c = 0; c < SIZE; c++) {
             let col = [];
-            for (let r = 0; r < SIZE; r++) if (board[r][c] !== 0) col.push(board[r][c]);
-            for (let i = col.length - 1; i > 0; i--) {
-                if (col[i] === col[i - 1]) {
-                    col[i] *= 2;
-                    score += col[i];
-                    col.splice(i - 1, 1);
-                    i--;
+            for (let r = SIZE - 1; r >= 0; r--) {
+                if (board[r][c] !== 0) {
+                    col.push({ value: board[r][c], fromR: r });
                 }
             }
-            while (col.length < SIZE) col.unshift(0);
+            
+            let merged = [];
+            for (let i = 0; i < col.length; i++) {
+                if (i < col.length - 1 && col[i].value === col[i + 1].value) {
+                    merged.push({ value: col[i].value * 2, merged: true });
+                    score += col[i].value * 2;
+                    i++;
+                } else {
+                    merged.push({ value: col[i].value, merged: false });
+                }
+            }
+            
+            while (merged.length < SIZE) merged.push({ value: 0, merged: false });
+            merged.reverse();
+            
             for (let r = 0; r < SIZE; r++) {
-                if (board[r][c] !== col[r]) moved = true;
-                board[r][c] = col[r];
+                if (board[r][c] !== merged[r].value) moved = true;
+                board[r][c] = merged[r].value;
+                
+                if (merged[r].value !== 0) {
+                    const id = ++tileId;
+                    newTiles[id] = { r, c, value: merged[r].value };
+                    if (merged[r].merged) mergedTiles.push(id);
+                }
             }
         }
     }
     
     if (moved) {
-        history.push({ board: oldBoard, score: oldScore });
-        addRandomTile();
+        history.push({ board: oldBoard, score: oldScore, tiles: oldTiles, tileId: tileId - Object.keys(newTiles).length });
+        tiles = newTiles;
+        
+        // Случайное количество новых тайлов (1-2)
+        const newTilesCount = Math.random() < 0.5 ? 1 : 2;
+        for (let i = 0; i < newTilesCount; i++) {
+            addRandomTile();
+        }
+        
         updateScore();
-        render();
+        render(mergedTiles);
         saveGame();
         
         if (checkGameOver()) {
@@ -171,6 +268,8 @@ function undo() {
     const last = history.pop();
     board = last.board;
     score = last.score;
+    tiles = last.tiles;
+    tileId = last.tileId;
     updateScore();
     render();
     saveGame();
@@ -196,32 +295,39 @@ function updateScore() {
     document.getElementById('best').textContent = bestScore;
 }
 
-function render() {
-    const tiles = document.getElementById('tiles');
-    tiles.innerHTML = '';
+function render(mergedTiles = []) {
+    const tilesContainer = document.getElementById('tiles');
+    tilesContainer.innerHTML = '';
     
     const container = document.getElementById('gameContainer');
     const size = container.offsetWidth - 24;
     const cellSize = (size - 12 * 3) / 4;
     
-    for (let r = 0; r < SIZE; r++) {
-        for (let c = 0; c < SIZE; c++) {
-            if (board[r][c] !== 0) {
-                const tile = document.createElement('div');
-                const value = board[r][c];
-                tile.className = `tile tile-${value} tile-new`;
-                tile.textContent = value;
-                
-                const x = c * (cellSize + 12);
-                const y = r * (cellSize + 12);
-                tile.style.width = cellSize + 'px';
-                tile.style.height = cellSize + 'px';
-                tile.style.left = x + 'px';
-                tile.style.top = y + 'px';
-                
-                tiles.appendChild(tile);
-            }
+    for (const id in tiles) {
+        const tile = tiles[id];
+        const tileEl = document.createElement('div');
+        tileEl.className = `tile tile-${tile.value}`;
+        
+        if (tile.isNew) {
+            tileEl.classList.add('tile-new');
+            tile.isNew = false;
         }
+        
+        if (mergedTiles.includes(parseInt(id))) {
+            tileEl.classList.add('tile-merged');
+        }
+        
+        tileEl.textContent = tile.value;
+        
+        const x = tile.c * (cellSize + 12);
+        const y = tile.r * (cellSize + 12);
+        tileEl.style.width = cellSize + 'px';
+        tileEl.style.height = cellSize + 'px';
+        tileEl.style.setProperty('--tx', x + 'px');
+        tileEl.style.setProperty('--ty', y + 'px');
+        tileEl.style.transform = `translate(${x}px, ${y}px)`;
+        
+        tilesContainer.appendChild(tileEl);
     }
 }
 
@@ -258,7 +364,7 @@ function showLeaders() {
     const list = document.getElementById('leadersList');
     
     if (leaders.length === 0) {
-        list.innerHTML = '<p style="text-align:center; color:#166534;">Пока нет рекордов</p>';
+        list.innerHTML = '<p style="text-align:center; color:#667eea;">Пока нет рекордов</p>';
     } else {
         let html = '<table><tr><th>#</th><th>Имя</th><th>Очки</th><th>Дата</th></tr>';
         leaders.forEach((l, i) => {
@@ -299,7 +405,7 @@ function setupEventListeners() {
         btn.addEventListener('click', () => move(btn.dataset.dir));
     });
     
-    window.addEventListener('resize', render);
+    window.addEventListener('resize', () => render());
 }
 
 init();

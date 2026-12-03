@@ -7,8 +7,8 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #f0fdf4; /* Очень светлый мятный фон */
-    color: #166534; /* Темно-зеленый текст */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #2d3748;
     padding: 20px;
     min-height: 100vh;
 }
@@ -16,6 +16,10 @@ body {
 .wrapper {
     max-width: 500px;
     margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
 
 header {
@@ -27,7 +31,11 @@ header {
 
 h1 {
     font-size: 64px;
-    color: #15803d;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: bold;
 }
 
 .scores {
@@ -36,19 +44,20 @@ h1 {
 }
 
 .score-box {
-    background: #86efac; /* Нежно-зеленый */
-    color: #14532d;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
     padding: 10px 20px;
-    border-radius: 8px;
+    border-radius: 12px;
     text-align: center;
     min-width: 80px;
+    box-shadow: 0 4px 15px rgba(245, 87, 108, 0.3);
 }
 
 .label {
     font-size: 12px;
     text-transform: uppercase;
     font-weight: bold;
-    opacity: 0.8;
+    opacity: 0.9;
 }
 
 .value {
@@ -64,29 +73,34 @@ h1 {
 }
 
 button {
-    background: #4ade80; /* Яркий нежно-зеленый */
-    color: #064e3b;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
     border: none;
     padding: 10px 20px;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
     font-weight: bold;
     font-size: 14px;
-    transition: all 0.2s;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
 }
 
 button:hover {
-    background: #22c55e;
-    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
 }
 
 .game-container {
     position: relative;
-    background: #86efac; /* Цвет фона сетки */
-    border-radius: 12px;
+    background: linear-gradient(135deg, #e0e7ff 0%, #fce7f3 100%);
+    border-radius: 16px;
     padding: 12px;
     aspect-ratio: 1;
-    box-shadow: 0 4px 6px -1px rgba(22, 101, 52, 0.1);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
 }
 
 .grid, .tiles {
@@ -102,8 +116,9 @@ button:hover {
 }
 
 .cell {
-    background: #dcfce7; /* Светлая ячейка */
-    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
 }
 
 .tiles {
@@ -116,117 +131,121 @@ button:hover {
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 8px;
+    border-radius: 12px;
     font-weight: bold;
     font-size: 32px;
-    transition: all 0.15s ease-in-out;
+    transition: transform 0.15s ease-in-out;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 .tile-new {
     animation: popIn 0.2s ease-out;
 }
 
-@keyframes popIn {
-    0% { transform: scale(0); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
+.tile-merged {
+    animation: popMerge 0.2s ease-out;
 }
 
-/* Цвета плиток в зеленой гамме */
-.tile-2 { background: #f0fdf4; color: #166534; }
-.tile-4 { background: #dcfce7; color: #166534; }
-.tile-8 { background: #bbf7d0; color: #166534; }
-.tile-16 { background: #86efac; color: #14532d; }
-.tile-32 { background: #4ade80; color: #ffffff; }
-.tile-64 { background: #22c55e; color: #ffffff; }
-.tile-128 { background: #16a34a; color: #ffffff; font-size: 28px; }
-.tile-256 { background: #15803d; color: #ffffff; font-size: 28px; }
-.tile-512 { background: #166534; color: #ffffff; font-size: 28px; }
-.tile-1024 { background: #14532d; color: #ffffff; font-size: 24px; }
-.tile-2048 { background: #052e16; color: #ffffff; font-size: 24px; box-shadow: 0 0 10px #4ade80; }
+@keyframes popIn {
+    0% { transform: translate(var(--tx), var(--ty)) scale(0); }
+    100% { transform: translate(var(--tx), var(--ty)) scale(1); }
+}
 
-/* Окно Game Over */
+@keyframes popMerge {
+    0% { transform: translate(var(--tx), var(--ty)) scale(1); }
+    50% { transform: translate(var(--tx), var(--ty)) scale(1.2); }
+    100% { transform: translate(var(--tx), var(--ty)) scale(1); }
+}
+
+/* Градиентные цвета плиток */
+.tile-2 { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #8b4513; }
+.tile-4 { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #8b4513; }
+.tile-8 { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); color: #8b4513; }
+.tile-16 { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); color: #8b4513; }
+.tile-32 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #2d3748; }
+.tile-64 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #2d3748; }
+.tile-128 { background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%); color: #2d3748; font-size: 28px; }
+.tile-256 { background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%); color: white; font-size: 28px; }
+.tile-512 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; font-size: 28px; }
+.tile-1024 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-size: 24px; }
+.tile-2048 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; font-size: 24px; box-shadow: 0 0 20px rgba(250, 112, 154, 0.5); }
+
 .game-over {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(240, 253, 244, 0.85); /* Полупрозрачный бело-зеленый */
+    background: rgba(255, 255, 255, 0.9);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 15px;
-    border-radius: 12px;
+    border-radius: 16px;
     z-index: 10;
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(10px);
 }
 
 .game-over-title {
     font-size: 42px;
-    color: #166534;
-    margin-bottom: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .subtitle {
-    color: #15803d;
+    color: #4a5568;
     margin-bottom: 10px;
 }
 
 #nameInput {
     padding: 12px;
-    border: 2px solid #86efac;
-    border-radius: 8px;
+    border: 2px solid #e0e7ff;
+    border-radius: 10px;
     font-size: 16px;
     outline: none;
     width: 200px;
     text-align: center;
+    transition: border-color 0.3s;
 }
 
 #nameInput:focus {
-    border-color: #22c55e;
+    border-color: #667eea;
 }
 
 .btn-save {
-    background: #16a34a;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
     color: white;
     margin-top: 10px;
 }
 
-.btn-save:hover {
-    background: #15803d;
-}
-
 .saved-message {
-    color: #15803d;
+    color: #10b981;
     font-weight: bold;
     margin-top: 10px;
 }
 
 .btn-restart {
-    background: #dc2626; /* Красный для контраста, чтобы точно заметили */
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
     color: white;
     font-size: 18px;
     padding: 12px 30px;
     margin-top: 10px;
 }
 
-.btn-restart:hover {
-    background: #b91c1c;
-}
-
 .hidden {
     display: none !important;
 }
 
-/* Модальное окно */
 .modal {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0,0,0,0.4);
+    background: rgba(0,0,0,0.5);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -234,12 +253,12 @@ button:hover {
 }
 
 .modal-content {
-    background: #f0fdf4;
+    background: white;
     padding: 30px;
-    border-radius: 12px;
+    border-radius: 20px;
     max-width: 400px;
     width: 90%;
-    border: 2px solid #86efac;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
 
 .modal-header {
@@ -252,13 +271,10 @@ button:hover {
 #closeModal {
     background: none;
     font-size: 32px;
-    color: #166534;
+    color: #667eea;
     padding: 0;
     width: 40px;
-}
-
-#closeModal:hover {
-    background: #dcfce7;
+    box-shadow: none;
 }
 
 #leadersList table {
@@ -269,16 +285,14 @@ button:hover {
 #leadersList th, #leadersList td {
     padding: 10px;
     text-align: left;
-    border-bottom: 1px solid #86efac;
-    color: #166534;
+    border-bottom: 1px solid #e0e7ff;
 }
 
 #leadersList th {
-    background: #86efac;
-    color: #064e3b;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
 }
 
-/* Мобильное управление */
 .mobile-controls {
     display: none;
     margin-top: 20px;
@@ -304,4 +318,5 @@ button:hover {
     }
     h1 { font-size: 48px; }
     .tile { font-size: 24px; }
+    .wrapper { padding: 15px; }
 }
