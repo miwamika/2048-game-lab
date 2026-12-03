@@ -7,8 +7,8 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #C5DCC4; /* Tender Stem 12-0107 TCX */
-    color: #5C4A3A;
+    background: #C5BC58; /* светлый оливковый */
+    color: #491A07;
     padding: 20px;
     min-height: 100vh;
 }
@@ -16,10 +16,10 @@ body {
 .wrapper {
     max-width: 500px;
     margin: 0 auto;
-    background: #F5EFE6;
+    background: #F5F0D0; /* очень светлый оливковый */
     border-radius: 20px;
     padding: 25px;
-    box-shadow: 0 10px 40px rgba(92, 74, 58, 0.15);
+    box-shadow: 0 10px 40px rgba(73, 26, 7, 0.2);
 }
 
 header {
@@ -31,7 +31,7 @@ header {
 
 h1 {
     font-size: 64px;
-    color: #5C4A3A;
+    color: #491A07;
     font-weight: bold;
 }
 
@@ -41,20 +41,20 @@ h1 {
 }
 
 .score-box {
-    background: #B4D7B4; /* Pastel Green 13-0116 TCX */
-    color: #3A3A3A;
+    background: #645E08; /* тёмный оливковый */
+    color: #F5F0D0;
     padding: 10px 20px;
     border-radius: 12px;
     text-align: center;
     min-width: 80px;
-    box-shadow: 0 4px 10px rgba(143, 185, 150, 0.3);
+    box-shadow: 0 4px 10px rgba(100, 94, 8, 0.4);
 }
 
 .label {
     font-size: 12px;
     text-transform: uppercase;
     font-weight: bold;
-    opacity: 0.8;
+    opacity: 0.9;
 }
 
 .value {
@@ -70,8 +70,8 @@ h1 {
 }
 
 button {
-    background: #A4D6A0; /* Spring Leaf 14-0225 TCX */
-    color: #2C3E2C;
+    background: #645E08; /* оливковый */
+    color: #F5F0D0;
     border: none;
     padding: 10px 20px;
     border-radius: 10px;
@@ -79,11 +79,11 @@ button {
     font-weight: bold;
     font-size: 14px;
     transition: all 0.2s;
-    box-shadow: 0 4px 10px rgba(164, 214, 160, 0.4);
+    box-shadow: 0 4px 10px rgba(100, 94, 8, 0.3);
 }
 
 button:hover {
-    background: #8FB996; /* Hemlock 15-6114 TCX */
+    background: #7B2C06; /* терракотовый */
     color: white;
     transform: translateY(-2px);
 }
@@ -94,11 +94,11 @@ button:active {
 
 .game-container {
     position: relative;
-    background: #A8D5A2; /* Pistachio Green 13-0221 TCX */
+    background: #645E08; /* тёмный оливковый */
     border-radius: 16px;
     padding: 12px;
     aspect-ratio: 1;
-    box-shadow: 0 8px 20px rgba(92, 74, 58, 0.15);
+    box-shadow: 0 8px 20px rgba(73, 26, 7, 0.2);
 }
 
 .grid, .tiles {
@@ -114,7 +114,7 @@ button:active {
 }
 
 .cell {
-    background: #C9B59E; /* 6Y02 SP */
+    background: #C5BC58; /* светлый оливковый */
     border-radius: 10px;
 }
 
@@ -132,7 +132,7 @@ button:active {
     font-weight: bold;
     font-size: 32px;
     transition: transform 0.15s ease-in-out;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
 .tile-new {
@@ -154,18 +154,18 @@ button:active {
     100% { transform: translate(var(--tx), var(--ty)) scale(1); }
 }
 
-/* Плитки: коричневые (skintone) → зелёные (cotton) */
-.tile-2 { background: #A68B6B; color: #2C2418; } /* 6Y04 SP — светло-коричневый */
-.tile-4 { background: #9C7E56; color: #2C2418; } /* 5Y08 SP — коричневый */
-.tile-8 { background: #8B6F47; color: #F5EFE6; } /* 5Y10 SP — тёмно-коричневый */
-.tile-16 { background: #7A5F3A; color: #F5EFE6; }
-.tile-32 { background: #B4D7B4; color: #2C3E2C; } /* Pastel Green */
-.tile-64 { background: #9FD4A8; color: #1F2E1F; } /* Green Ash */
-.tile-128 { background: #A8D5A2; color: #1F2E1F; font-size: 28px; } /* Pistachio Green */
-.tile-256 { background: #8FB996; color: #ffffff; font-size: 28px; } /* Hemlock */
-.tile-512 { background: #7FA885; color: #ffffff; font-size: 28px; } /* Sprucestone */
-.tile-1024 { background: #6E9475; color: #ffffff; font-size: 24px; }
-.tile-2048 { background: #5C4A3A; color: #ffffff; font-size: 24px; box-shadow: 0 0 20px #A4D6A0; }
+/* Плитки: от светлого оливкового к тёмному коричневому */
+.tile-2 { background: #C5BC58; color: #491A07; } /* светлый оливковый */
+.tile-4 { background: #B5AC48; color: #491A07; }
+.tile-8 { background: #A59D38; color: #491A07; }
+.tile-16 { background: #8B8528; color: #F5F0D0; }
+.tile-32 { background: #645E08; color: #F5F0D0; } /* тёмный оливковый */
+.tile-64 { background: #7B2C06; color: #F5F0D0; } /* терракотовый */
+.tile-128 { background: #6B2505; color: #ffffff; font-size: 28px; }
+.tile-256 { background: #5C1F04; color: #ffffff; font-size: 28px; }
+.tile-512 { background: #491A07; color: #ffffff; font-size: 28px; } /* тёмный коричневый */
+.tile-1024 { background: #3A1405; color: #ffffff; font-size: 24px; }
+.tile-2048 { background: #2C0F03; color: #ffffff; font-size: 24px; box-shadow: 0 0 20px #C5BC58; }
 
 .game-over {
     position: absolute;
@@ -173,7 +173,7 @@ button:active {
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(245, 239, 230, 0.92);
+    background: rgba(245, 240, 208, 0.92);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -186,18 +186,18 @@ button:active {
 
 .game-over-title {
     font-size: 42px;
-    color: #5C4A3A;
+    color: #491A07;
     margin-bottom: 10px;
 }
 
 .subtitle {
-    color: #6B5A48;
+    color: #6B2505;
     margin-bottom: 10px;
 }
 
 #nameInput {
     padding: 12px;
-    border: 2px solid #C9B59E;
+    border: 2px solid #645E08;
     border-radius: 10px;
     font-size: 16px;
     outline: none;
@@ -208,28 +208,28 @@ button:active {
 }
 
 #nameInput:focus {
-    border-color: #8FB996;
+    border-color: #7B2C06;
 }
 
 .btn-save {
-    background: #8FB996; /* Hemlock */
-    color: white;
+    background: #645E08;
+    color: #F5F0D0;
     margin-top: 10px;
 }
 
 .btn-save:hover {
-    background: #6E9475;
+    background: #7B2C06;
     color: white;
 }
 
 .saved-message {
-    color: #6E9475;
+    color: #645E08;
     font-weight: bold;
     margin-top: 10px;
 }
 
 .btn-restart {
-    background: #8B7355; /* 5Y10 SP — тёмный коричневый */
+    background: #7B2C06; /* терракотовый — контрастный */
     color: white;
     font-size: 18px;
     padding: 12px 30px;
@@ -237,7 +237,7 @@ button:active {
 }
 
 .btn-restart:hover {
-    background: #6B5540;
+    background: #491A07;
     color: white;
 }
 
@@ -251,7 +251,7 @@ button:active {
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0,0,0,0.4);
+    background: rgba(0,0,0,0.5);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -259,13 +259,13 @@ button:active {
 }
 
 .modal-content {
-    background: #F5EFE6;
+    background: #F5F0D0;
     padding: 30px;
     border-radius: 20px;
     max-width: 400px;
     width: 90%;
-    border: 2px solid #C9B59E;
-    box-shadow: 0 20px 60px rgba(92, 74, 58, 0.2);
+    border: 2px solid #645E08;
+    box-shadow: 0 20px 60px rgba(73, 26, 7, 0.3);
 }
 
 .modal-header {
@@ -278,15 +278,15 @@ button:active {
 #closeModal {
     background: none;
     font-size: 32px;
-    color: #5C4A3A;
+    color: #491A07;
     padding: 0;
     width: 40px;
     box-shadow: none;
 }
 
 #closeModal:hover {
-    background: #C9B59E;
-    color: #5C4A3A;
+    background: #C5BC58;
+    color: #491A07;
 }
 
 #leadersList table {
@@ -297,13 +297,13 @@ button:active {
 #leadersList th, #leadersList td {
     padding: 10px;
     text-align: left;
-    border-bottom: 1px solid #C9B59E;
-    color: #5C4A3A;
+    border-bottom: 1px solid #C5BC58;
+    color: #491A07;
 }
 
 #leadersList th {
-    background: #B4D7B4; /* Pastel Green */
-    color: #2C3E2C;
+    background: #645E08;
+    color: #F5F0D0;
 }
 
 .mobile-controls {
