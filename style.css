@@ -1,0 +1,243 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #faf8ef;
+    color: #776e65;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.wrapper {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 64px;
+}
+
+.scores {
+    display: flex;
+    gap: 10px;
+}
+
+.score-box {
+    background: #bbada0;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.label {
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.value {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+button {
+    background: #8f7a66;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #9f8b77;
+}
+
+.game-container {
+    position: relative;
+    background: #bbada0;
+    border-radius: 6px;
+    padding: 12px;
+    aspect-ratio: 1;
+}
+
+.grid, .tiles {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.cell {
+    background: #cdc1b4;
+    border-radius: 6px;
+}
+
+.tiles {
+    display: block;
+}
+
+.tile {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 32px;
+    transition: all 0.15s ease;
+}
+
+.tile-new {
+    animation: popIn 0.2s;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+}
+
+.game-over {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(238, 228, 218, 0.73);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    border-radius: 6px;
+    z-index: 10;
+}
+
+.game-over h2 {
+    font-size: 48px;
+}
+
+#nameInput {
+    padding: 10px;
+    border: 2px solid #8f7a66;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+#saveScoreBtn, #restartBtn {
+    background: #f65e3b;
+}
+
+#saveScoreBtn:hover, #restartBtn:hover {
+    background: #ff7657;
+}
+
+.saved-message {
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 400px;
+    width: 90%;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#closeModal {
+    background: none;
+    font-size: 32px;
+    color: #776e65;
+}
+
+#leadersList table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#leadersList th, #leadersList td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+#leadersList th {
+    background: #bbada0;
+    color: white;
+}
+
+.mobile-controls {
+    display: none;
+    margin-top: 20px;
+}
+
+.mobile-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.mobile-controls button {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+}
+
+@media (max-width: 600px) {
+    .mobile-controls {
+        display: block;
+    }
+    
+    .tile {
+        font-size: 24px;
+    }
+}

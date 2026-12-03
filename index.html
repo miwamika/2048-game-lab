@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2048</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <h1>2048</h1>
+            <div class="scores">
+                <div class="score-box">
+                    <div class="label">Счёт</div>
+                    <div class="value" id="score">0</div>
+                </div>
+                <div class="score-box">
+                    <div class="label">Рекорд</div>
+                    <div class="value" id="best">0</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="controls">
+            <button id="newGameBtn">Новая игра</button>
+            <button id="undoBtn">Отменить ход</button>
+            <button id="leadersBtn">Рекорды</button>
+        </div>
+
+        <div class="game-container" id="gameContainer">
+            <div class="grid" id="grid"></div>
+            <div class="tiles" id="tiles"></div>
+            <div class="game-over hidden" id="gameOver">
+                <h2 id="gameOverTitle">Игра окончена!</h2>
+                <p id="gameOverSubtitle">Введите ваше имя</p>
+                <div id="saveForm">
+                    <input type="text" id="nameInput" placeholder="Ваше имя" maxlength="20">
+                    <button id="saveScoreBtn">Сохранить результат</button>
+                </div>
+                <p class="saved-message hidden" id="savedMessage">✓ Ваш рекорд сохранён</p>
+                <button id="restartBtn">Начать заново</button>
+            </div>
+        </div>
+
+        <div class="mobile-controls" id="mobileControls">
+            <div class="mobile-row">
+                <button data-dir="up">↑</button>
+            </div>
+            <div class="mobile-row">
+                <button data-dir="left">←</button>
+                <button data-dir="down">↓</button>
+                <button data-dir="right">→</button>
+            </div>
+        </div>
+
+        <div class="modal hidden" id="leadersModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Таблица рекордов</h2>
+                    <button id="closeModal">×</button>
+                </div>
+                <div id="leadersList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
