@@ -16,7 +16,7 @@ body {
 .wrapper {
     max-width: 500px;
     margin: 0 auto;
-    background: #F5EFE6; /* светлый беж */
+    background: #F5EFE6;
     border-radius: 20px;
     padding: 25px;
     box-shadow: 0 10px 40px rgba(92, 74, 58, 0.15);
@@ -31,7 +31,7 @@ header {
 
 h1 {
     font-size: 64px;
-    color: #5C4A3A; /* тёмный беж */
+    color: #5C4A3A;
     font-weight: bold;
 }
 
@@ -94,7 +94,7 @@ button:active {
 
 .game-container {
     position: relative;
-    background: #B5D9A8; /* Frosted Lime 13-6226 TCX */
+    background: #A8D5A2; /* Pistachio Green 13-0221 TCX */
     border-radius: 16px;
     padding: 12px;
     aspect-ratio: 1;
@@ -154,18 +154,18 @@ button:active {
     100% { transform: translate(var(--tx), var(--ty)) scale(1); }
 }
 
-/* Плитки: от бежевых (skintone) к зелёным (cotton) */
-.tile-2 { background: #C9B59E; color: #3A2E22; } /* 6Y02 SP */
-.tile-4 { background: #C4B09A; color: #3A2E22; } /* 6Y03 SP */
-.tile-8 { background: #B5A28C; color: #3A2E22; } /* 6Y04 SP */
-.tile-16 { background: #B8A48E; color: #2C2418; } /* 5Y04 SP */
+/* Плитки: коричневые (skintone) → зелёные (cotton) */
+.tile-2 { background: #A68B6B; color: #2C2418; } /* 6Y04 SP — светло-коричневый */
+.tile-4 { background: #9C7E56; color: #2C2418; } /* 5Y08 SP — коричневый */
+.tile-8 { background: #8B6F47; color: #F5EFE6; } /* 5Y10 SP — тёмно-коричневый */
+.tile-16 { background: #7A5F3A; color: #F5EFE6; }
 .tile-32 { background: #B4D7B4; color: #2C3E2C; } /* Pastel Green */
 .tile-64 { background: #9FD4A8; color: #1F2E1F; } /* Green Ash */
 .tile-128 { background: #A8D5A2; color: #1F2E1F; font-size: 28px; } /* Pistachio Green */
 .tile-256 { background: #8FB996; color: #ffffff; font-size: 28px; } /* Hemlock */
-.tile-512 { background: #7FA885; color: #ffffff; font-size: 28px; } /* Sprucestone темнее */
+.tile-512 { background: #7FA885; color: #ffffff; font-size: 28px; } /* Sprucestone */
 .tile-1024 { background: #6E9475; color: #ffffff; font-size: 24px; }
-.tile-2048 { background: #5C4A3A; color: #ffffff; font-size: 24px; box-shadow: 0 0 20px #A4D6A0; } /* акцентный тёмный беж */
+.tile-2048 { background: #5C4A3A; color: #ffffff; font-size: 24px; box-shadow: 0 0 20px #A4D6A0; }
 
 .game-over {
     position: absolute;
@@ -229,7 +229,7 @@ button:active {
 }
 
 .btn-restart {
-    background: #B5A28C; /* 6Y04 SP — контрастный беж */
+    background: #8B7355; /* 5Y10 SP — тёмный коричневый */
     color: white;
     font-size: 18px;
     padding: 12px 30px;
@@ -237,7 +237,7 @@ button:active {
 }
 
 .btn-restart:hover {
-    background: #8B7355; /* 5Y10 SP — тёмнее */
+    background: #6B5540;
     color: white;
 }
 
